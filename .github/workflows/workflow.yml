@@ -7,7 +7,7 @@ on:
       - 'feature/**'
 
 env:
-  version: '5.3.${{ github.run_number }}'
+  version: '5.4.${{ github.run_number }}'
   repoUrl: ${{ github.server_url }}/${{ github.repository }}
 
 jobs:
@@ -16,7 +16,7 @@ jobs:
     runs-on: windows-latest
     steps:
       - name: Checkout
-        uses: actions/checkout@v4   
+        uses: actions/checkout@v7   
 
       - name: Update Assembly Version
         uses: dannevesdantas/set-version-assemblyinfo@v.1.0.0
@@ -81,31 +81,20 @@ jobs:
           skipIfReleaseExists: true
 
       - name: Publish to Marketplace - VS2019
-        uses: cezarypiatek/VsixPublisherAction@1.1
+        uses: madskristensen/publish-marketplace@v2
         with:
           extension-file: TSVN/TSVN.VS2019/bin/release/TSVN.VS2019.vsix
           publish-manifest-file: TSVN/publish-manifest.VS2019.json
           personal-access-code: ${{ secrets.VS_PUBLISHER_ACCESS_TOKEN }}
-          
+
       - name: Publish to Marketplace - VS2022
-        uses: cezarypiatek/VsixPublisherAction@1.1
+        uses: madskristensen/publish-marketplace@v2
         with:
           extension-file: TSVN/TSVN.VS2022/bin/release/TSVN.VS2022.vsix
           publish-manifest-file: TSVN/publish-manifest.VS2022.json
           personal-access-code: ${{ secrets.VS_PUBLISHER_ACCESS_TOKEN }}
 
-      - name: Publish to Open VSIX Gallery - VS2019
-        uses: leandro-hermes/action-upload-file@v1.1.0
+      - name: Publish to Open VSIX Gallery
+        uses: madskristensen/publish-vsixgallery@v1
         with:
-          host: 'www.vsixgallery.com'
-          path: '/api/upload?repo=${{ env.repoUrl }}&issuetracker=${{ env.repoUrl }}/issues'
-          https: true 
-          filePath: TSVN/TSVN.VS2019/bin/release/TSVN.VS2019.vsix
-
-      - name: Publish to Open VSIX Gallery - VS2022
-        uses: leandro-hermes/action-upload-file@v1.1.0
-        with:
-          host: 'www.vsixgallery.com'
-          path: '/api/upload?repo=${{ env.repoUrl }}&issuetracker=${{ env.repoUrl }}/issues'
-          https: true 
-          filePath: TSVN/TSVN.VS2022/bin/release/TSVN.VS2022.vsix
+          vsix-file: TSVN/TSVN.VS2022/bin/release/TSVN.VS2022.vsix
