@@ -24,19 +24,19 @@ jobs:
           version: ${{ env.version }}
 
       - name: Update Vsix Version (VS2019)
-        uses: cezarypiatek/VsixVersionAction@1.1
+        uses: cezarypiatek/VsixVersionAction@1.2
         with:
           version: ${{ env.version }}
           vsix-manifest-file: 'TSVN.VS2019\source.extension.vsixmanifest'
 
       - name: Update Vsix Version (VS2022)
-        uses: cezarypiatek/VsixVersionAction@1.1
+        uses: cezarypiatek/VsixVersionAction@1.2
         with:
           version: ${{ env.version }}
           vsix-manifest-file: 'TSVN.VS2022\source.extension.vsixmanifest'
 
       - name: Setup MSBuild
-        uses: microsoft/setup-msbuild@v2
+        uses: microsoft/setup-msbuild@v3
 
       - name: NuGet restore
         run: nuget restore TSVN.sln -ConfigFile nuget.config
@@ -47,7 +47,7 @@ jobs:
           DeployExtension: False
 
       - name: Publish Build Artifacts
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: TSVN
           path: |
@@ -62,11 +62,11 @@ jobs:
     environment: Release
     steps:
       - name: Download artifact
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@v8
 
       - name: Tag release
         id: tag_release
-        uses: mathieudutour/github-tag-action@v6.2
+        uses: mathieudutour/github-tag-action@v7
         with:
           custom_tag: '${{ env.version }}'
           github_token: ${{ secrets.GITHUB_TOKEN }}
