@@ -83,18 +83,18 @@ jobs:
       - name: Publish to Marketplace - VS2019
         uses: madskristensen/publish-marketplace@v2
         with:
-          extension-file: TSVN/TSVN.VS2019/bin/release/TSVN.VS2019.vsix
+          extension-file: ${{ github.workspace }}/TSVN/TSVN.VS2019/bin/release/TSVN.VS2019.vsix
           publish-manifest-file: TSVN/publish-manifest.VS2019.json
           personal-access-code: ${{ secrets.VS_PUBLISHER_ACCESS_TOKEN }}
 
       - name: Publish to Marketplace - VS2022
         uses: madskristensen/publish-marketplace@v2
         with:
-          extension-file: TSVN/TSVN.VS2022/bin/release/TSVN.VS2022.vsix
+          extension-file: ${{ github.workspace }}/TSVN/TSVN.VS2022/bin/release/TSVN.VS2022.vsix
           publish-manifest-file: TSVN/publish-manifest.VS2022.json
           personal-access-code: ${{ secrets.VS_PUBLISHER_ACCESS_TOKEN }}
 
       - name: Publish to Open VSIX Gallery
         uses: madskristensen/publish-vsixgallery@v1
         with:
-          vsix-file: TSVN/TSVN.VS2022/bin/release/TSVN.VS2022.vsix
+          vsix-file: ${{ github.workspace }}/TSVN/TSVN.VS2022/bin/release/TSVN.VS2022.vsix
