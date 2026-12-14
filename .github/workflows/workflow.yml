@@ -5,64 +5,55 @@ on:
     branches:
       - main
       - 'feature/**'
+  pull_request:
+
+permissions:
+  contents: read
 
 env:
-  version: '5.4.${{ github.run_number }}'
-  repoUrl: ${{ github.server_url }}/${{ github.repository }}
+  version: '6.0.${{ github.run_number }}'
+  dotnetVersion: '8'
+  vsixPath: ${{ github.workspace }}/src/bin/Release/net8.0-windows8.0/TSVN.vsix
 
 jobs:
   build:
-    name: Build
+    name: 🛠️ Build
     runs-on: windows-latest
     steps:
       - name: Checkout
-        uses: actions/checkout@v7   
+        uses: actions/checkout@v7
 
-      - name: Update Assembly Version
-        uses: dannevesdantas/set-version-assemblyinfo@v.1.0.0
+      - name: Setup .NET
+        uses: actions/setup-dotnet@v6
         with:
-          version: ${{ env.version }}
-
-      - name: Update Vsix Version (VS2019)
-        uses: cezarypiatek/VsixVersionAction@1.2
-        with:
-          version: ${{ env.version }}
-          vsix-manifest-file: 'TSVN.VS2019\source.extension.vsixmanifest'
-
-      - name: Update Vsix Version (VS2022)
-        uses: cezarypiatek/VsixVersionAction@1.2
-        with:
-          version: ${{ env.version }}
-          vsix-manifest-file: 'TSVN.VS2022\source.extension.vsixmanifest'
-
-      - name: Setup MSBuild
-        uses: microsoft/setup-msbuild@v3
-
-      - name: NuGet restore
-        run: nuget restore TSVN.sln -ConfigFile nuget.config
+          dotnet-version: ${{ env.dotnetVersion }}.x
 
       - name: Build VSIX
-        run: msbuild TSVN.sln /t:Rebuild /p:Configuration=Release
-        env: 
-          DeployExtension: False
+        run: dotnet publish -p:Version=${{ env.version }}
 
       - name: Publish Build Artifacts
         uses: actions/upload-artifact@v7
         with:
-          name: TSVN
+          name: DotENV
           path: |
-            **\*.vsix
-            publish-manifest.*.json
-            readme.md
+            ${{ env.vsixPath }}
+            publish-manifest.json
+            README.md
 
   release:
-    name: Release
+    if: github.ref_name == 'main'
+    name: 🚀 Release
     needs: build
     runs-on: windows-latest
     environment: Release
+    permissions:
+      contents: write   # tag + GitHub release
+      id-token: write   # OIDC trusted publishing to the Marketplace
     steps:
       - name: Download artifact
         uses: actions/download-artifact@v8
+        with:
+          merge-multiple: true
 
       - name: Tag release
         id: tag_release
@@ -77,24 +68,17 @@ jobs:
           tag: ${{ steps.tag_release.outputs.new_tag }}
           name: ${{ steps.tag_release.outputs.new_tag }}
           body: ${{ steps.tag_release.outputs.changelog }}
-          artifacts: "**/*.vsix"
+          artifacts: ${{ env.vsixPath }}
           skipIfReleaseExists: true
 
-      - name: Publish to Marketplace - VS2019
+      - name: Publish to Marketplace
         uses: madskristensen/publish-marketplace@v2
         with:
-          extension-file: ${{ github.workspace }}/TSVN.VS2019/bin/release/TSVN.VS2019.vsix
-          publish-manifest-file: ${{ github.workspace }}/publish-manifest.VS2019.json
-          personal-access-code: ${{ secrets.VS_PUBLISHER_ACCESS_TOKEN }}
-
-      - name: Publish to Marketplace - VS2022
-        uses: madskristensen/publish-marketplace@v2
-        with:
-          extension-file: ${{ github.workspace }}/TSVN.VS2022/bin/release/TSVN.VS2022.vsix
-          publish-manifest-file: ${{ github.workspace }}/publish-manifest.VS2022.json
-          personal-access-code: ${{ secrets.VS_PUBLISHER_ACCESS_TOKEN }}
+          extension-file: ${{ env.vsixPath }}
+          publish-manifest-file: publish-manifest.json
+          oidc: true
 
       - name: Publish to Open VSIX Gallery
         uses: madskristensen/publish-vsixgallery@v1
         with:
-          vsix-file: ${{ github.workspace }}/TSVN.VS2022/bin/release/TSVN.VS2022.vsix
+          vsix-file: ${{ env.vsixPath }}

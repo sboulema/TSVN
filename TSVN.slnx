@@ -1,0 +1,5 @@
+<Solution>
+  <Project Path="src/TSVN.csproj">
+    <Deploy Solution="Debug|*" />
+  </Project>
+</Solution>

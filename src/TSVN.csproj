@@ -1,0 +1,51 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+	<PropertyGroup>
+		<TargetFrameworks>net8.0-windows8.0</TargetFrameworks>
+		<ImplicitUsings>enable</ImplicitUsings>
+		<Nullable>enable</Nullable>
+		<LangVersion>12</LangVersion>
+	</PropertyGroup>
+
+	<ItemGroup>
+		<PackageReference Include="Microsoft.ApplicationInsights" Version="3.2.0" />
+		<PackageReference Include="Microsoft.VisualStudio.Extensibility.Sdk" Version="[17.14.40608]" PrivateAssets="all" />
+		<PackageReference Include="Microsoft.VisualStudio.Extensibility.Build" Version="[17.14.40608]" PrivateAssets="all" />
+	</ItemGroup>
+
+	<ItemGroup>
+		<Content Include=".vsextension\**\string-resources.json">
+			<CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+		</Content>
+	</ItemGroup>
+
+	<ItemGroup>
+		<EmbeddedResource Include="Dialogs\OptionsDialogControl.xaml" />
+		<EmbeddedResource Include="ToolWindows\PendingChanges\PendingChangesToolWindowControl.xaml" />
+		<Page Remove="Dialogs\OptionsDialogControl.xaml" />
+		<Page Remove="ToolWindows\PendingChanges\PendingChangesToolWindowControl.xaml" />
+	</ItemGroup>
+
+	<ItemGroup>
+		<None Include="..\.editorconfig" Link=".editorconfig" />
+		<Content Include="..\LICENSE" Link="Resources\LICENSE" />
+		<Content Include="..\art\Logo_512x512.png" Link="Resources\Logo_512x512.png" />
+		<Content Include="..\art\tortoisesvn.png" Link="Resources\tortoisesvn.png" />
+	</ItemGroup>
+
+	<ItemGroup>
+		<Compile Update="Resources\TSVNResources.Designer.cs">
+			<DesignTime>True</DesignTime>
+			<AutoGen>True</AutoGen>
+			<DependentUpon>TSVNResources.resx</DependentUpon>
+		</Compile>
+	</ItemGroup>
+
+	<ItemGroup>
+		<EmbeddedResource Update="Resources\TSVNResources.resx">
+			<Generator>ResXFileCodeGenerator</Generator>
+			<LastGenOutput>TSVNResources.Designer.cs</LastGenOutput>
+		</EmbeddedResource>
+	</ItemGroup>
+
+</Project>

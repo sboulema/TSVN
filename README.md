@@ -1,20 +1,16 @@
 # TSVN
 Control TortoiseSVN from within Visual Studio
 
-[![TSVN](https://github.com/sboulema/TSVN/actions/workflows/workflow.yml/badge.svg)](https://github.com/sboulema/TSVN/actions/workflows/workflow.yml)
+[![TSVN](https://github.com/sboulema/TSVN.Gladstone/actions/workflows/workflow.yml/badge.svg)](https://github.com/sboulema/TSVN.Gladstone/actions/workflows/workflow.yml)
 [![Sponsor](https://img.shields.io/badge/-Sponsor-fafbfc?logo=GitHub%20Sponsors)](https://github.com/sponsors/sboulema)
 
-# Getting started
-1. Install [TortoiseSVN](http://www.tortoisesvn.net) with "command line client tools"
-2. Install the [TSVN](https://marketplace.visualstudio.com/items?itemName=SamirBoulema.TSVN) extension
-3. Enjoy! 
+# Requirements
+1. [TortoiseSVN](http://www.tortoisesvn.net) with "command line client tools"
+	`winget install --id TortoiseSVN.TortoiseSVN --override "/passive /norestart ADDLOCAL=ALL"`
+2. [Subversion 1.7+](https://subversion.apache.org/)
 
-# Links
-[Visual Studio Marketplace](https://marketplace.visualstudio.com/items?itemName=SamirBoulema.TSVN)
-
-[Github Releases](https://github.com/sboulema/TSVN/releases)
-
-[Open VSIX Gallery](http://vsixgallery.com/extension/07fd7462-cd4b-433b-9ab5-8ad3ad87bc65/)
+## Installing
+- No public build yet
 
 # Features
 All the SVN functions quickly accessible from the TSVN menu:
