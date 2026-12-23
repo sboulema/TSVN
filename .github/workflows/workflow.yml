@@ -11,7 +11,7 @@ permissions:
   contents: read
 
 env:
-  version: '6.0.${{ github.run_number }}'
+  version: '6.1.${{ github.run_number }}'
   dotnetVersion: '8'
   vsixPath: ${{ github.workspace }}/src/bin/Release/net8.0-windows8.0/TSVN.vsix
   artifactName: TSVN

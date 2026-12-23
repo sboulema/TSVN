@@ -2,6 +2,7 @@
 using Microsoft.VisualStudio.Extensibility;
 using TSVN.Commands;
 using TSVN.Commands.Windows;
+using TSVN.Commands.File;
 
 namespace TSVN;
 
